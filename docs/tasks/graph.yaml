@@ -47,6 +47,7 @@ tasks:
     README: short "Setup" and "Usage" sections using the env paths.'
   agent: implementer
   priority: 1
+  status: blocked
   success:
   - .harness/envs/gutensearch/bin/python reports Python 3.14 and .harness/envs/.gitignore contains `*`
     (git status shows nothing under .harness/envs/gutensearch).
@@ -83,6 +84,23 @@ tasks:
   resources:
     cpus: 1
   review_required: true
+  attempts:
+  - date: '2026-12-11'
+    agent: orchestrator
+    outcome: failure
+    summary: owner
+  owner_gate:
+    kind: challenge
+    question: 'System /usr/bin/python3 (3.14.4) has no ensurepip, so ''python3 -m venv'' fails; conda
+      is not installed either (the goal mentions a conda env ''gutensearch'' that does not exist). Pick
+      one: (a) you run ''sudo apt install python3.14-venv'' and gs-scaffold reruns unchanged [recommended];
+      (b) allow ''uv venv --python /usr/bin/python3 .harness/envs/gutensearch'' + ''uv pip install'' (uv
+      is at ~/.local/bin/uv) instead of pip; (c) create the conda env yourself and the plan switches to
+      it.'
+  closure:
+    blocked_on: owner
+  started: '2026-12-11T12:00:27'
+  closed: '2026-12-11T12:01:18'
 - id: gs-download
   objective: search
   title: Gutenberg catalog and polite downloader
