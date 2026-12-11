@@ -47,7 +47,7 @@ tasks:
     README: short "Setup" and "Usage" sections using the env paths.'
   agent: implementer
   priority: 1
-  status: blocked
+  status: done
   success:
   - .harness/envs/gutensearch/bin/python reports Python 3.14 and .harness/envs/.gitignore contains `*`
     (git status shows nothing under .harness/envs/gutensearch).
@@ -61,7 +61,6 @@ tasks:
   - venv creation or pip install fails (network, missing ensurepip); stop, report the error.
   - A task-external file (outside `files`) seems needed; stop and say so.
   files:
-  - .harness/envs/.gitignore
   - pyproject.toml
   - requirements.txt
   - .gitignore
@@ -89,6 +88,40 @@ tasks:
     agent: orchestrator
     outcome: failure
     summary: owner
+  - date: '2026-12-11'
+    agent: orchestrator
+    outcome: success
+    summary: 'env .harness/envs/gutensearch (py3.14.4, uv); 12 == pins equal to uv pip freeze; 10 tests
+      pass, ruff+mypy strict clean; reviews: r1 changes (registry search->cli, serve->web), r2 accept'
+  - date: '2026-12-11'
+    agent: orchestrator
+    outcome: success
+    summary: 'env .harness/envs/gutensearch (py3.14.4, uv); 12 == pins equal to uv pip freeze; 10 tests
+      pass, ruff+mypy strict clean; reviews: r1 changes (registry search->cli, serve->web), r2 accept'
+  reviews:
+  - file: docs/reviews/gs-scaffold-1.md
+    verdict: changes
+  - file: docs/reviews/gs-scaffold-2.md
+    verdict: accept
+  gates:
+  - date: '2026-12-11T12:05:46'
+    passed: true
+    log: .harness/gates/gs-scaffold-20261211-120546-370775.log
+    commands: 7ee63555cfb7
+    tree: 8905af6b37da
+    host: Yannis-Workstation-IA
+  - date: '2026-12-11T12:07:59'
+    passed: true
+    log: .harness/gates/gs-scaffold-20261211-120759-439462.log
+    commands: 7ee63555cfb7
+    tree: 4b3e0ca5bf9a
+    host: Yannis-Workstation-IA
+  - date: '2026-12-11T12:09:25'
+    passed: true
+    log: .harness/gates/gs-scaffold-20261211-120925-129786.log
+    commands: 7ee63555cfb7
+    tree: 89317e543ecf
+    host: Yannis-Workstation-IA
   owner_gate:
     kind: challenge
     question: 'System /usr/bin/python3 (3.14.4) has no ensurepip, so ''python3 -m venv'' fails; conda
@@ -97,10 +130,21 @@ tasks:
       (b) allow ''uv venv --python /usr/bin/python3 .harness/envs/gutensearch'' + ''uv pip install'' (uv
       is at ~/.local/bin/uv) instead of pip; (c) create the conda env yourself and the plan switches to
       it.'
+    answer: 'Option (b): create the env with ''~/.local/bin/uv venv --python /usr/bin/python3 .harness/envs/gutensearch'',
+      install pytest, ruff and mypy with ''~/.local/bin/uv pip install --python .harness/envs/gutensearch/bin/python
+      ...'', and take the requirements.txt pins from ''~/.local/bin/uv pip freeze --python .harness/envs/gutensearch/bin/python''.
+      No sudo, no conda. Same rule for every later task.'
   closure:
-    blocked_on: owner
+    evidence: .harness/gates/gs-scaffold-20261211-120925-129786.log
+  results: 'env .harness/envs/gutensearch (py3.14.4, uv); 12 == pins equal to uv pip freeze; 10 tests
+    pass, ruff+mypy strict clean; reviews: r1 changes (registry search->cli, serve->web), r2 accept'
+  handoff: 'Subcommand modules: download.py, index.py, cli.py (search; also console script gutensearch.cli:main),
+    web.py (serve), bench.py; each exposes add_arguments(parser) and run(args)->int; never edit __main__.py
+    (checked: test_registry_command_to_module_mapping). Install packages only via uv with --python .harness/envs/gutensearch/bin/python,
+    pin with uv pip freeze --exclude-editable 2>/dev/null (read: P-001). Fixtures in tests/conftest.py:
+    fixtures_dir, catalog_rows, book_paths, raw_corpus (ran: pytest).'
   started: '2026-12-11T12:00:27'
-  closed: '2026-12-11T12:01:18'
+  closed: '2026-12-11T12:09:25'
 - id: gs-download
   objective: search
   title: Gutenberg catalog and polite downloader

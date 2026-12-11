@@ -9,3 +9,14 @@
 docs/tasks/graph.yaml.lock
 # Obsidian: per-machine vault settings
 .obsidian/
+# Project data and build artefacts
+data/raw/
+data/index/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
