@@ -1,0 +1,382 @@
+id,title,author
+1342,Pride and Prejudice,Jane Austen
+158,Emma,Jane Austen
+161,Sense and Sensibility,Jane Austen
+105,Persuasion,Jane Austen
+121,Northanger Abbey,Jane Austen
+141,Mansfield Park,Jane Austen
+946,Lady Susan,Jane Austen
+1260,Jane Eyre: An Autobiography,Charlotte Brontë
+9182,Villette,Charlotte Brontë
+1028,The Professor,Charlotte Brontë
+768,Wuthering Heights,Emily Brontë
+969,The Tenant of Wildfell Hall,Anne Brontë
+767,Agnes Grey,Anne Brontë
+98,A Tale of Two Cities,Charles Dickens
+1400,Great Expectations,Charles Dickens
+46,A Christmas Carol,Charles Dickens
+730,Oliver Twist,Charles Dickens
+766,David Copperfield,Charles Dickens
+1023,Bleak House,Charles Dickens
+786,Hard Times,Charles Dickens
+580,The Pickwick Papers,Charles Dickens
+963,Little Dorrit,Charles Dickens
+967,Nicholas Nickleby,Charles Dickens
+883,Our Mutual Friend,Charles Dickens
+700,The Old Curiosity Shop,Charles Dickens
+821,Dombey and Son,Charles Dickens
+968,Martin Chuzzlewit,Charles Dickens
+917,Barnaby Rudge,Charles Dickens
+564,The Mystery of Edwin Drood,Charles Dickens
+145,Middlemarch,George Eliot
+550,Silas Marner,George Eliot
+6688,The Mill on the Floss,George Eliot
+507,Adam Bede,George Eliot
+7469,Daniel Deronda,George Eliot
+110,Tess of the d'Urbervilles,Thomas Hardy
+107,Far from the Madding Crowd,Thomas Hardy
+153,Jude the Obscure,Thomas Hardy
+143,The Mayor of Casterbridge,Thomas Hardy
+122,The Return of the Native,Thomas Hardy
+482,The Woodlanders,Thomas Hardy
+599,Vanity Fair,William Makepeace Thackeray
+4276,North and South,Elizabeth Gaskell
+394,Cranford,Elizabeth Gaskell
+2153,Mary Barton,Elizabeth Gaskell
+619,The Warden,Anthony Trollope
+3409,Barchester Towers,Anthony Trollope
+155,The Moonstone,Wilkie Collins
+583,The Woman in White,Wilkie Collins
+172,The Haunted Hotel,Wilkie Collins
+8954,Lady Audley's Secret,Mary Elizabeth Braddon
+1709,New Grub Street,George Gissing
+174,The Picture of Dorian Gray,Oscar Wilde
+844,The Importance of Being Earnest,Oscar Wilde
+885,An Ideal Husband,Oscar Wilde
+854,Lady Windermere's Fan,Oscar Wilde
+902,The Happy Prince and Other Tales,Oscar Wilde
+921,De Profundis,Oscar Wilde
+345,Dracula,Bram Stoker
+84,"Frankenstein; Or, The Modern Prometheus",Mary Wollstonecraft Shelley
+18247,The Last Man,Mary Wollstonecraft Shelley
+43,The Strange Case of Dr. Jekyll and Mr. Hyde,Robert Louis Stevenson
+120,Treasure Island,Robert Louis Stevenson
+421,Kidnapped,Robert Louis Stevenson
+864,The Master of Ballantrae,Robert Louis Stevenson
+136,A Child's Garden of Verses,Robert Louis Stevenson
+36,The War of the Worlds,H. G. Wells
+35,The Time Machine,H. G. Wells
+5230,The Invisible Man,H. G. Wells
+159,The Island of Doctor Moreau,H. G. Wells
+1013,The First Men in the Moon,H. G. Wells
+775,When the Sleeper Wakes,H. G. Wells
+164,Twenty Thousand Leagues under the Sea,Jules Verne
+103,Around the World in Eighty Days,Jules Verne
+18857,A Journey to the Centre of the Earth,Jules Verne
+83,From the Earth to the Moon,Jules Verne
+1268,The Mysterious Island,Jules Verne
+76,Adventures of Huckleberry Finn,Mark Twain
+74,The Adventures of Tom Sawyer,Mark Twain
+86,A Connecticut Yankee in King Arthur's Court,Mark Twain
+1837,The Prince and the Pauper,Mark Twain
+3176,The Innocents Abroad,Mark Twain
+245,Life on the Mississippi,Mark Twain
+102,The Tragedy of Pudd'nhead Wilson,Mark Twain
+119,A Tramp Abroad,Mark Twain
+3177,Roughing It,Mark Twain
+91,Tom Sawyer Abroad,Mark Twain
+93,"Tom Sawyer, Detective",Mark Twain
+1257,The Three Musketeers,Alexandre Dumas
+1259,Twenty Years After,Alexandre Dumas
+1184,The Count of Monte Cristo,Alexandre Dumas
+135,Les Misérables,Victor Hugo
+2610,Notre-Dame de Paris,Victor Hugo
+2600,War and Peace,Leo Tolstoy
+1399,Anna Karenina,Leo Tolstoy
+2554,Crime and Punishment,Fyodor Dostoyevsky
+28054,The Brothers Karamazov,Fyodor Dostoyevsky
+2638,The Idiot,Fyodor Dostoyevsky
+600,Notes from the Underground,Fyodor Dostoyevsky
+2197,The Gambler,Fyodor Dostoyevsky
+1081,Dead Souls,Nikolai Gogol
+2413,Madame Bovary,Gustave Flaubert
+1237,Father Goriot,Honoré de Balzac
+1715,Eugénie Grandet,Honoré de Balzac
+19942,Candide,Voltaire
+3913,The Confessions of Jean Jacques Rousseau,Jean-Jacques Rousseau
+46333,The Social Contract,Jean-Jacques Rousseau
+996,Don Quixote,Miguel de Cervantes Saavedra
+2527,The Sorrows of Young Werther,Johann Wolfgang von Goethe
+14591,"Faust, Part 1",Johann Wolfgang von Goethe
+8387,Hunger,Knut Hamsun
+7178,Swann's Way,Marcel Proust
+1727,The Odyssey,Homer
+2199,The Iliad,Homer
+228,The Aeneid,Virgil
+21765,The Metamorphoses of Ovid,Ovid
+31,Oedipus Trilogy,Sophocles
+8800,The Divine Comedy,Dante Alighieri
+2383,The Canterbury Tales and Other Poems,Geoffrey Chaucer
+16328,Beowulf: An Anglo-Saxon Epic Poem,Anonymous
+1251,"Le Morte d'Arthur, Volume 1",Thomas Malory
+26,Paradise Lost,John Milton
+131,The Pilgrim's Progress,John Bunyan
+1513,Romeo and Juliet,William Shakespeare
+1524,"Hamlet, Prince of Denmark",William Shakespeare
+1533,Macbeth,William Shakespeare
+1532,King Lear,William Shakespeare
+1531,"Othello, the Moor of Venice",William Shakespeare
+1514,A Midsummer Night's Dream,William Shakespeare
+1515,The Merchant of Venice,William Shakespeare
+1519,Much Ado About Nothing,William Shakespeare
+1522,Julius Caesar,William Shakespeare
+1523,As You Like It,William Shakespeare
+1526,"Twelfth Night; Or, What You Will",William Shakespeare
+1534,Antony and Cleopatra,William Shakespeare
+1540,The Tempest,William Shakespeare
+1041,Shakespeare's Sonnets,William Shakespeare
+779,The Tragical History of Doctor Faustus,Christopher Marlowe
+3825,Pygmalion,George Bernard Shaw
+2542,A Doll's House,Henrik Ibsen
+4093,Hedda Gabler,Henrik Ibsen
+2446,An Enemy of the People,Henrik Ibsen
+829,Gulliver's Travels,Jonathan Swift
+1080,A Modest Proposal,Jonathan Swift
+521,Robinson Crusoe,Daniel Defoe
+370,Moll Flanders,Daniel Defoe
+376,A Journal of the Plague Year,Daniel Defoe
+6593,"The History of Tom Jones, a Foundling",Henry Fielding
+1079,"The Life and Opinions of Tristram Shandy, Gentleman",Laurence Sterne
+2667,The Vicar of Wakefield,Oliver Goldsmith
+6053,Evelina,Fanny Burney
+696,The Castle of Otranto,Horace Walpole
+3268,The Mysteries of Udolpho,Ann Radcliffe
+601,The Monk: A Romance,M. G. Lewis
+6087,The Vampyre; a Tale,John William Polidori
+10007,Carmilla,J. Sheridan Le Fanu
+8486,Ghost Stories of an Antiquary,M. R. James
+389,The Great God Pan,Arthur Machen
+8492,The King in Yellow,Robert W. Chambers
+175,The Phantom of the Opera,Gaston Leroux
+82,Ivanhoe,Walter Scott
+940,The Last of the Mohicans,James Fenimore Cooper
+41,The Legend of Sleepy Hollow,Washington Irving
+33,The Scarlet Letter,Nathaniel Hawthorne
+77,The House of the Seven Gables,Nathaniel Hawthorne
+2701,"Moby Dick; Or, The Whale",Herman Melville
+11231,"Bartleby, the Scrivener",Herman Melville
+1900,Typee,Herman Melville
+1064,The Masque of the Red Death,Edgar Allan Poe
+932,The Fall of the House of Usher,Edgar Allan Poe
+1063,The Cask of Amontillado,Edgar Allan Poe
+1065,The Raven,Edgar Allan Poe
+209,The Turn of the Screw,Henry James
+432,The Ambassadors,Henry James
+208,Daisy Miller,Henry James
+2833,"The Portrait of a Lady, Volume 1",Henry James
+514,Little Women,Louisa May Alcott
+2788,Little Men,Louisa May Alcott
+215,The Call of the Wild,Jack London
+910,White Fang,Jack London
+1074,The Sea-Wolf,Jack London
+1164,The Iron Heel,Jack London
+203,Uncle Tom's Cabin,Harriet Beecher Stowe
+73,The Red Badge of Courage,Stephen Crane
+154,The Rise of Silas Lapham,William Dean Howells
+160,"The Awakening, and Selected Short Stories",Kate Chopin
+1952,The Yellow Wallpaper,Charlotte Perkins Gilman
+32,Herland,Charlotte Perkins Gilman
+140,The Jungle,Upton Sinclair
+233,Sister Carrie,Theodore Dreiser
+165,McTeague,Frank Norris
+24,O Pioneers!,Willa Cather
+44,The Song of the Lark,Willa Cather
+242,My Ántonia,Willa Cather
+4517,Ethan Frome,Edith Wharton
+541,The Age of Innocence,Edith Wharton
+284,The House of Mirth,Edith Wharton
+166,Summer,Edith Wharton
+416,"Winesburg, Ohio",Sherwood Anderson
+543,Main Street,Sinclair Lewis
+1156,Babbitt,Sinclair Lewis
+64317,The Great Gatsby,F. Scott Fitzgerald
+805,This Side of Paradise,F. Scott Fitzgerald
+375,An Occurrence at Owl Creek Bridge,Ambrose Bierce
+972,The Devil's Dictionary,Ambrose Bierce
+7256,The Gift of the Magi,O. Henry
+171,Charlotte Temple,Susanna Rowson
+219,Heart of Darkness,Joseph Conrad
+974,The Secret Agent,Joseph Conrad
+5658,Lord Jim,Joseph Conrad
+2021,Nostromo,Joseph Conrad
+4300,Ulysses,James Joyce
+2814,Dubliners,James Joyce
+4217,A Portrait of the Artist as a Young Man,James Joyce
+144,The Voyage Out,Virginia Woolf
+5670,Jacob's Room,Virginia Woolf
+1245,Night and Day,Virginia Woolf
+217,Sons and Lovers,D. H. Lawrence
+28948,The Rainbow,D. H. Lawrence
+2641,A Room with a View,E. M. Forster
+2891,Howards End,E. M. Forster
+2948,Where Angels Fear to Tread,E. M. Forster
+351,Of Human Bondage,W. Somerset Maugham
+2775,The Good Soldier,Ford Madox Ford
+5247,The Old Wives' Tale,Arnold Bennett
+5200,Metamorphosis,Franz Kafka
+7849,The Trial,Franz Kafka
+2500,Siddhartha,Hermann Hesse
+1661,The Adventures of Sherlock Holmes,Arthur Conan Doyle
+2852,The Hound of the Baskervilles,Arthur Conan Doyle
+244,A Study in Scarlet,Arthur Conan Doyle
+2097,The Sign of the Four,Arthur Conan Doyle
+834,The Memoirs of Sherlock Holmes,Arthur Conan Doyle
+108,The Return of Sherlock Holmes,Arthur Conan Doyle
+3289,The Valley of Fear,Arthur Conan Doyle
+2350,His Last Bow,Arthur Conan Doyle
+139,The Lost World,Arthur Conan Doyle
+126,The Poison Belt,Arthur Conan Doyle
+1695,The Man Who Was Thursday,G. K. Chesterton
+204,The Innocence of Father Brown,G. K. Chesterton
+130,Orthodoxy,G. K. Chesterton
+558,The Thirty-Nine Steps,John Buchan
+2360,The Riddle of the Sands,Erskine Childers
+1155,The Secret Adversary,Agatha Christie
+863,The Mysterious Affair at Styles,Agatha Christie
+434,The Circular Staircase,Mary Roberts Rinehart
+4047,The Leavenworth Case,Anna Katharine Green
+95,The Prisoner of Zenda,Anthony Hope
+60,The Scarlet Pimpernel,Baroness Emmuska Orczy
+1965,Captain Blood,Rafael Sabatini
+2166,King Solomon's Mines,H. Rider Haggard
+3155,She,H. Rider Haggard
+62,A Princess of Mars,Edgar Rice Burroughs
+64,The Gods of Mars,Edgar Rice Burroughs
+68,The Warlord of Mars,Edgar Rice Burroughs
+78,Tarzan of the Apes,Edgar Rice Burroughs
+81,The Return of Tarzan,Edgar Rice Burroughs
+85,The Beasts of Tarzan,Edgar Rice Burroughs
+106,Jungle Tales of Tarzan,Edgar Rice Burroughs
+1300,Riders of the Purple Sage,Zane Grey
+1298,The Virginian,Owen Wister
+308,Three Men in a Boat,Jerome K. Jerome
+8164,My Man Jeeves,P. G. Wodehouse
+624,"Looking Backward, 2000-1887",Edward Bellamy
+1906,Erewhon,Samuel Butler
+2084,The Way of All Flesh,Samuel Butler
+3261,News from Nowhere,William Morris
+201,Flatland: A Romance of Many Dimensions,Edwin A. Abbott
+11,Alice's Adventures in Wonderland,Lewis Carroll
+12,Through the Looking-Glass,Lewis Carroll
+13,The Hunting of the Snark,Lewis Carroll
+16,Peter Pan,J. M. Barrie
+55,The Wonderful Wizard of Oz,L. Frank Baum
+54,The Marvelous Land of Oz,L. Frank Baum
+289,The Wind in the Willows,Kenneth Grahame
+236,The Jungle Book,Rudyard Kipling
+2781,Just So Stories,Rudyard Kipling
+2226,Kim,Rudyard Kipling
+2186,Captains Courageous,Rudyard Kipling
+113,The Secret Garden,Frances Hodgson Burnett
+146,A Little Princess,Frances Hodgson Burnett
+479,Little Lord Fauntleroy,Frances Hodgson Burnett
+45,Anne of Green Gables,L. M. Montgomery
+47,Anne of Avonlea,L. M. Montgomery
+51,Anne of the Island,L. M. Montgomery
+271,Black Beauty,Anna Sewell
+500,The Adventures of Pinocchio,Carlo Collodi
+1448,Heidi,Johanna Spyri
+1874,The Railway Children,E. Nesbit
+708,The Princess and the Goblin,George MacDonald
+225,At the Back of the North Wind,George MacDonald
+325,Phantastes,George MacDonald
+1018,The Water-Babies,Charles Kingsley
+1480,Tom Brown's School Days,Thomas Hughes
+503,The Blue Fairy Book,Andrew Lang
+501,The Story of Doctor Dolittle,Hugh Lofting
+1450,Pollyanna,Eleanor H. Porter
+498,Rebecca of Sunnybrook Farm,Kate Douglas Smith Wiggin
+157,Daddy-Long-Legs,Jean Webster
+125,A Girl of the Limberlost,Gene Stratton-Porter
+14838,The Tale of Peter Rabbit,Beatrix Potter
+16389,The Enchanted April,Elizabeth von Arnim
+2591,Grimms' Fairy Tales,Jacob Grimm and Wilhelm Grimm
+1597,Andersen's Fairy Tales,Hans Christian Andersen
+21,Aesop's Fables,Aesop
+128,The Arabian Nights Entertainments,Anonymous
+4928,Bulfinch's Mythology: The Age of Fable,Thomas Bulfinch
+3623,The Golden Bough,James George Frazer
+1322,Leaves of Grass,Walt Whitman
+12242,"Poems by Emily Dickinson, Series One",Emily Dickinson
+19,The Song of Hiawatha,Henry Wadsworth Longfellow
+1934,Songs of Innocence and of Experience,William Blake
+610,Idylls of the King,Alfred Tennyson
+21700,Don Juan,Lord Byron
+1321,The Waste Land,T. S. Eliot
+1497,The Republic,Plato
+1656,Apology,Plato
+1657,Crito,Plato
+1658,Phaedo,Plato
+1600,Symposium,Plato
+1672,Gorgias,Plato
+8438,The Ethics of Aristotle,Aristotle
+6762,Politics: A Treatise on Government,Aristotle
+1974,The Poetics of Aristotle,Aristotle
+2680,Meditations,Marcus Aurelius
+3296,The Confessions of Saint Augustine,Saint Augustine
+1232,The Prince,Niccolò Machiavelli
+2130,Utopia,Thomas More
+2434,The New Atlantis,Francis Bacon
+3600,Essays of Michel de Montaigne,Michel de Montaigne
+3207,Leviathan,Thomas Hobbes
+59,A Discourse on Method,René Descartes
+10615,"An Essay Concerning Humane Understanding, Volume 1",John Locke
+7370,Second Treatise of Government,John Locke
+4705,A Treatise of Human Nature,David Hume
+9662,An Enquiry Concerning Human Understanding,David Hume
+4280,The Critique of Pure Reason,Immanuel Kant
+3300,An Inquiry into the Nature and Causes of the Wealth of Nations,Adam Smith
+4239,An Essay on the Principle of Population,Thomas Malthus
+15679,Reflections on the Revolution in France,Edmund Burke
+147,Common Sense,Thomas Paine
+3742,Rights of Man,Thomas Paine
+3743,The Age of Reason,Thomas Paine
+3420,A Vindication of the Rights of Woman,Mary Wollstonecraft
+34901,On Liberty,John Stuart Mill
+11224,Utilitarianism,John Stuart Mill
+61,The Communist Manifesto,Karl Marx and Friedrich Engels
+4363,Beyond Good and Evil,Friedrich Nietzsche
+1998,Thus Spake Zarathustra,Friedrich Nietzsche
+5827,The Problems of Philosophy,Bertrand Russell
+621,The Varieties of Religious Experience,William James
+833,The Theory of the Leisure Class,Thorstein Veblen
+15489,Dream Psychology,Sigmund Freud
+2944,"Essays, First Series",Ralph Waldo Emerson
+71,On the Duty of Civil Disobedience,Henry David Thoreau
+20203,Autobiography of Benjamin Franklin,Benjamin Franklin
+23,"Narrative of the Life of Frederick Douglass, an American Slave",Frederick Douglass
+15399,The Interesting Narrative of the Life of Olaudah Equiano,Olaudah Equiano
+11030,Incidents in the Life of a Slave Girl,Harriet A. Jacobs
+2376,Up from Slavery,Booker T. Washington
+408,The Souls of Black Folk,W. E. B. Du Bois
+815,"Democracy in America, Volume 1",Alexis de Tocqueville
+816,"Democracy in America, Volume 2",Alexis de Tocqueville
+1404,The Federalist Papers,"Alexander Hamilton, John Jay and James Madison"
+1,The Declaration of Independence of the United States of America,Thomas Jefferson
+5,The United States Constitution,United States
+731,"History of the Decline and Fall of the Roman Empire, Volume 1",Edward Gibbon
+7142,The History of the Peloponnesian War,Thucydides
+10657,The Gallic Wars,Julius Caesar
+132,The Art of War,Sun Tzu
+216,The Tao Te Ching,Laozi
+2388,The Bhagavad-Gita,Anonymous
+10,The King James Version of the Bible,Anonymous
+1228,On the Origin of Species,Charles Darwin
+2300,The Descent of Man,Charles Darwin
+944,The Voyage of the Beagle,Charles Darwin
+5001,Relativity: The Special and General Theory,Albert Einstein
+14474,The Chemical History of a Candle,Michael Faraday
+5000,The Notebooks of Leonardo Da Vinci,Leonardo da Vinci
+37134,The Elements of Style,William Strunk
+10136,The Book of Household Management,Isabella Beeton
+10800,The Anatomy of Melancholy,Robert Burton

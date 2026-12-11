@@ -161,7 +161,7 @@ tasks:
     with reason). Tests mock urlopen and time.sleep: no network in tests.'
   agent: implementer
   priority: 1
-  status: in_progress
+  status: done
   depends_on:
   - gs-scaffold
   success:
@@ -188,7 +188,40 @@ tasks:
   resources:
     cpus: 1
   review_required: true
+  attempts:
+  - date: '2026-12-11'
+    agent: orchestrator
+    outcome: success
+    summary: 381-book catalog (unique ids, compilations removed); 23 tests pass, ruff+mypy clean; review
+      r1 changes (marker regex, IncompleteRead) fixed, r2 accept
+  reviews:
+  - file: docs/reviews/gs-download-1.md
+    verdict: changes
+  - file: docs/reviews/gs-download-2.md
+    verdict: accept
+  gates:
+  - date: '2026-12-11T12:15:28'
+    passed: true
+    log: .harness/gates/gs-download-20261211-121528-446547.log
+    commands: 3fe2802d9ca3
+    tree: 51b1cd77f164
+    host: Yannis-Workstation-IA
+  - date: '2026-12-11T12:18:40'
+    passed: true
+    log: .harness/gates/gs-download-20261211-121840-291375.log
+    commands: 3fe2802d9ca3
+    tree: c7b6e1a468a3
+    host: Yannis-Workstation-IA
+  closure:
+    evidence: .harness/gates/gs-download-20261211-121840-291375.log
+  results: 381-book catalog (unique ids, compilations removed); 23 tests pass, ruff+mypy clean; review
+    r1 changes (marker regex, IncompleteRead) fixed, r2 accept
+  handoff: 'Run: python -m gutensearch download [--limit N], exit 3 = blocked, stop (read: download.py);
+    manifest cumulative with successes/failures (ran: pytest); gs-corpus should check failures for wrong
+    ids (136, 8387 uncertain) and books whose header survived (wrapped/indented START marker not matched)
+    (assumed); Siddhartha 2500 translation copyright outside US is an owner question if it matters (assumed)'
   started: '2026-12-11T12:09:47'
+  closed: '2026-12-11T12:19:58'
 - id: gs-tokenize
   objective: search
   title: Tokenizer
