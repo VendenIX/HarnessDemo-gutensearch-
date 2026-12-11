@@ -161,6 +161,7 @@ tasks:
     with reason). Tests mock urlopen and time.sleep: no network in tests.'
   agent: implementer
   priority: 1
+  status: in_progress
   depends_on:
   - gs-scaffold
   success:
@@ -187,6 +188,7 @@ tasks:
   resources:
     cpus: 1
   review_required: true
+  started: '2026-12-11T12:09:47'
 - id: gs-tokenize
   objective: search
   title: Tokenizer
@@ -199,6 +201,7 @@ tasks:
     text.'
   agent: implementer
   priority: 1
+  status: done
   depends_on:
   - gs-scaffold
   success:
@@ -220,6 +223,28 @@ tasks:
   - .harness/envs/gutensearch/bin/python -m pytest -q tests/test_tokenizer.py
   resources:
     cpus: 1
+  attempts:
+  - date: '2026-12-11'
+    agent: orchestrator
+    outcome: success
+    summary: 23 tests pass; ruff, mypy clean; offsets property normalize(text[s:e])==term checked on 6
+      fixture books and length-changing inputs (ß, ﬁ, ½, İ)
+  gates:
+  - date: '2026-12-11T12:11:34'
+    passed: true
+    log: .harness/gates/gs-tokenize-20261211-121134-852574.log
+    commands: d220ddf54575
+    tree: 3d21aea0b956
+    host: Yannis-Workstation-IA
+  closure:
+    evidence: .harness/gates/gs-tokenize-20261211-121134-852574.log
+  results: 23 tests pass; ruff, mypy clean; offsets property normalize(text[s:e])==term checked on 6 fixture
+    books and length-changing inputs (ß, ﬁ, ½, İ)
+  handoff: 'API tokenize/tokenize_with_offsets(text, *, stopwords=True, min_length=2), normalize, STOPWORDS
+    (read: src/gutensearch/tokenizer.py); offsets into original text, possessive ''s cut from term and
+    span (ran: pytest tests/test_tokenizer.py); use defaults everywhere, see D-001 (read: docs/memory/decisions/D-001)'
+  started: '2026-12-11T12:09:47'
+  closed: '2026-12-11T12:11:57'
 - id: gs-corpus
   objective: search
   title: Run the full download
