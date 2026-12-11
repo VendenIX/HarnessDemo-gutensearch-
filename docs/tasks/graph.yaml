@@ -288,7 +288,7 @@ tasks:
     in an experiment note; data/raw/ is never committed.'
   agent: orchestrator
   priority: 1
-  status: in_progress
+  status: done
   depends_on:
   - gs-download
   success:
@@ -306,7 +306,39 @@ tasks:
     if p.stat().st_size>0); print(n); sys.exit(n<280)"
   resources:
     cpus: 1
+  attempts:
+  - date: '2026-12-11'
+    agent: orchestrator
+    outcome: success
+    summary: '380/381 books non-empty in data/raw (gate: 380); 247,224,346 bytes; 1188 s; 0 blocked; failure
+      5001 HTTP 404; full index 380 books, 206,240 terms, avgdl 52,907, 42 s, 414 MB RSS, 5.9 MB file'
+  - date: '2026-12-11'
+    agent: orchestrator
+    outcome: success
+    summary: '380/381 books non-empty in data/raw (gate: 380); 247,224,346 bytes; 1188 s; 0 blocked; failure
+      5001 HTTP 404; full index 380 books, 206,240 terms, avgdl 52,907, 42 s, 414 MB RSS, 5.9 MB file'
+  - date: '2026-12-11'
+    agent: orchestrator
+    outcome: success
+    summary: '380/381 books non-empty in data/raw (gate: 380); 247,224,346 bytes; 1188 s; 0 blocked; failure
+      5001 HTTP 404; full index 380 books, 206,240 terms, avgdl 52,907, 42 s, 414 MB RSS, 5.9 MB file'
+  gates:
+  - date: '2026-12-11T12:41:10'
+    passed: true
+    log: .harness/gates/gs-corpus-20261211-124110-598489.log
+    commands: f3b9907d2617
+    tree: 433ead6a8c9b
+    host: Yannis-Workstation-IA
+  closure:
+    evidence: .harness/gates/gs-corpus-20261211-124110-598489.log
+  results: '380/381 books non-empty in data/raw (gate: 380); 247,224,346 bytes; 1188 s; 0 blocked; failure
+    5001 HTTP 404; full index 380 books, 206,240 terms, avgdl 52,907, 42 s, 414 MB RSS, 5.9 MB file'
+  handoff: 'data/raw has 380 books, manifest lists failure 5001 (404) (ran: download); data/index/index.json.gz
+    built from the full corpus at 12:41 with gs-index 33d7ad3 (ran: python -m gutensearch index); ids
+    136, 8387 correct, no headers survived (checked: head of files); 136 body starts with a 5-line PG
+    ''early file'' notice (checked: data/raw/136.txt); see EXP-001'
   started: '2026-12-11T12:20:22'
+  closed: '2026-12-11T12:41:50'
 - id: gs-index
   objective: search
   title: Inverted index saved to disk
@@ -397,6 +429,7 @@ tasks:
     callers. This API is the contract for gs-cli, gs-web and gs-bench.'
   agent: implementer
   priority: 1
+  status: done
   depends_on:
   - gs-index
   success:
@@ -419,6 +452,35 @@ tasks:
   resources:
     cpus: 1
   review_required: true
+  attempts:
+  - date: '2026-12-11'
+    agent: orchestrator
+    outcome: success
+    summary: 'BM25 (k1=1.2, b=0.75) + densest-30-word snippets with spans; 26 tests pass; hand-computed
+      BM25 0.6951314180441133 / 0.9567714096509212 match within 1e-9; review 1 accept (20k-case span fuzz,
+      0 failures); real index: rank <1 ms/query, snippets 0.6-1.7 s for k=10'
+  reviews:
+  - file: docs/reviews/gs-rank-1.md
+    verdict: accept
+  gates:
+  - date: '2026-12-11T12:45:01'
+    passed: true
+    log: .harness/gates/gs-rank-20261211-124501-193856.log
+    commands: e2decb99fa3b
+    tree: aed0229940da
+    host: Yannis-Workstation-IA
+  closure:
+    evidence: .harness/gates/gs-rank-20261211-124501-193856.log
+  results: 'BM25 (k1=1.2, b=0.75) + densest-30-word snippets with spans; 26 tests pass; hand-computed
+    BM25 0.6951314180441133 / 0.9567714096509212 match within 1e-9; review 1 accept (20k-case span fuzz,
+    0 failures); real index: rank <1 ms/query, snippets 0.6-1.7 s for k=10'
+  handoff: 'API search(index, query, k=10, *, k1, b, snippets=True, window=30) -> list[Hit(doc_id, book_id,
+    title, author, score, snippet, spans)] (read: D-003, src/gutensearch/ranking.py); spans are offsets
+    into plain snippet, gs-web must HTML-escape around them (read: D-003); gs-bench must time with snippets=False
+    or report both (ran: reviewer real-index check); Hit is unhashable since spans is a list (ran: reviewer);
+    titles not indexed, ''pride prejudice'' misses P&P top 5 (ran: implementer spot check)'
+  started: '2026-12-11T12:42:28'
+  closed: '2026-12-11T12:47:09'
 - id: gs-cli
   objective: search
   title: search CLI
