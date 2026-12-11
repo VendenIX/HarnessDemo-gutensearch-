@@ -1,0 +1,22 @@
+[
+  {"query": "Elizabeth Bennet Mr Darcy", "relevant": [1342], "why": "Character names: the two protagonists of Pride and Prejudice."},
+  {"query": "Heathcliff", "relevant": [768], "why": "Single character name unique to Wuthering Heights."},
+  {"query": "Captain Ahab white whale", "relevant": [2701], "why": "Character plus topic: Ahab's hunt of the white whale in Moby Dick."},
+  {"query": "Jean Valjean Javert", "relevant": [135], "why": "Character names: the convict and the inspector of Les Miserables."},
+  {"query": "Raskolnikov murder pawnbroker", "relevant": [2554], "why": "Character plus plot: Raskolnikov kills the old pawnbroker in Crime and Punishment."},
+  {"query": "Ebenezer Scrooge", "relevant": [46], "why": "Character name: the miser of A Christmas Carol."},
+  {"query": "Phileas Fogg wager", "relevant": [103], "why": "Character plus plot: Fogg's bet to go round the world in eighty days."},
+  {"query": "Captain Nemo Nautilus", "relevant": [164, 1268], "why": "Nemo and his submarine appear in Twenty Thousand Leagues and return at the end of The Mysterious Island."},
+  {"query": "Tom Sawyer Huck Finn", "relevant": [74, 76, 91, 93], "why": "Multi-book characters: both boys appear in Tom Sawyer, Huckleberry Finn, Tom Sawyer Abroad and Tom Sawyer, Detective."},
+  {"query": "Humpty Dumpty Tweedledum Tweedledee", "relevant": [12], "why": "Character names met by Alice in Through the Looking-Glass (not in Wonderland)."},
+  {"query": "it was the best of times it was the worst of times", "relevant": [98], "why": "Hard (common words): famous opening line of A Tale of Two Cities."},
+  {"query": "to be or not to be that is the question", "relevant": [1524], "why": "Hard (almost only stopwords): Hamlet's soliloquy."},
+  {"query": "happy families are all alike", "relevant": [1399], "why": "Hard (common words): opening line of Anna Karenina in the Garnett translation."},
+  {"query": "vampire blood", "relevant": [345, 10007, 6087], "why": "Topic: the three vampire tales of the catalog, Dracula, Carmilla and The Vampyre."},
+  {"query": "natural selection", "relevant": [1228, 2300], "why": "Topic: Darwin's theory, central to On the Origin of Species and The Descent of Man."},
+  {"query": "division of labour", "relevant": [3300], "why": "Topic: the opening subject of Adam Smith's Wealth of Nations."},
+  {"query": "Barchester cathedral", "relevant": [619, 3409], "why": "Place: Trollope's cathedral town of The Warden and Barchester Towers."},
+  {"query": "Lilliput Brobdingnag Laputa", "relevant": [829], "why": "Places: the imaginary lands visited in Gulliver's Travels."},
+  {"query": "Mississippi steamboat pilot", "relevant": [245], "why": "Topic and place: Twain's apprenticeship as a river pilot in Life on the Mississippi."},
+  {"query": "Baskerville hound moor", "relevant": [2852], "why": "Name, creature and place of The Hound of the Baskervilles on Dartmoor."}
+]

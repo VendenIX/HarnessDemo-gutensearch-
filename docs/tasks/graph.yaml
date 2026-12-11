@@ -288,6 +288,7 @@ tasks:
     in an experiment note; data/raw/ is never committed.'
   agent: orchestrator
   priority: 1
+  status: in_progress
   depends_on:
   - gs-download
   success:
@@ -305,6 +306,7 @@ tasks:
     if p.stat().st_size>0); print(n); sys.exit(n<280)"
   resources:
     cpus: 1
+  started: '2026-12-11T12:20:22'
 - id: gs-index
   objective: search
   title: Inverted index saved to disk
@@ -317,6 +319,7 @@ tasks:
     from data/raw/ and data/catalog.csv.'
   agent: implementer
   priority: 1
+  status: in_progress
   depends_on:
   - gs-tokenize
   success:
@@ -337,6 +340,7 @@ tasks:
   resources:
     cpus: 1
   review_required: true
+  started: '2026-12-11T12:20:22'
 - id: gs-rank
   objective: search
   title: BM25 ranking and highlighted snippets
@@ -442,6 +446,7 @@ tasks:
     book it clearly targets (1-5 ids). Written before any ranking result exists to avoid tuning bias;
     once committed, labels are frozen for this objective. The schema test lives in gs-bench (tests/test_queries.py).'
   agent: researcher
+  status: done
   depends_on:
   - gs-download
   success:
@@ -457,6 +462,38 @@ tasks:
     q=json.load(open('bench/queries.json')); ok=len(q)==20 and all(q_['query'] and q_['why'] and 1<=len(q_['relevant'])<=5
     and set(q_['relevant'])<=ids for q_ in q); print(len(q), ok); sys.exit(not ok)"
   review_required: true
+  attempts:
+  - date: '2026-12-11'
+    agent: orchestrator
+    outcome: success
+    summary: 20 queries, 28 relevant ids (1-4 per query), all in catalog; gate passed; doc-review accept
+      round 1
+  reviews:
+  - file: docs/reviews/gs-queries-1.md
+    verdict: accept
+  gates:
+  - date: '2026-12-11T12:21:28'
+    passed: true
+    log: .harness/gates/gs-queries-20261211-122128-652582.log
+    commands: b0495b651a0e
+    tree: 593d842d9864
+    host: Yannis-Workstation-IA
+  - date: '2026-12-11T12:22:16'
+    passed: true
+    log: .harness/gates/gs-queries-20261211-122216-227172.log
+    commands: b0495b651a0e
+    tree: 9ebfa3ad15c5
+    host: Yannis-Workstation-IA
+  closure:
+    evidence: .harness/gates/gs-queries-20261211-122216-227172.log
+  results: 20 queries, 28 relevant ids (1-4 per query), all in catalog; gate passed; doc-review accept
+    round 1
+  handoff: 'bench/queries.json frozen labels {query, relevant, why} (read: bench/queries.json); weak labels
+    to read with bench numbers: ''Mississippi steamboat pilot'' (245 only, 76 overlap), ''division of
+    labour'' (3300 only, 61 marginal), ''natural selection'' (944 excluded), Humpty Dumpty (12 only) (read:
+    docs/reviews/gs-queries-1.md); schema test tests/test_queries.py belongs to gs-bench (read: brief)'
+  started: '2026-12-11T12:20:22'
+  closed: '2026-12-11T12:22:16'
 - id: gs-bench
   objective: search
   title: Benchmark against a naive grep baseline
