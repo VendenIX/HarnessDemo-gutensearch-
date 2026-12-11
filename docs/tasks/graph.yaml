@@ -1,0 +1,383 @@
+version: 1
+objectives:
+- id: search
+  goal: 'A pure-Python (stdlib only, pytest for tests) mini search engine over ~300 Project Gutenberg
+    books: tokenizer, on-disk inverted index, BM25, a `search <query>` CLI with highlighted snippets,
+    a single-page http.server UI, and a benchmark against a naive grep baseline.'
+  success:
+  - reports/benchmark.md contains a table comparing BM25 and the grep baseline on index time (s), query
+    latency p50 and p95 (ms), mean precision@10 (headline, standard definition = relevant in top 10 /
+    10) and mean recall@10 next to it, over the 20 queries of bench/queries.json, run on the full downloaded
+    corpus (>= 280 books), with the exact command that produced it.
+  - '`.harness/envs/gutensearch/bin/python -m pytest -q`, `.harness/envs/gutensearch/bin/ruff check .`
+    and `.harness/envs/gutensearch/bin/mypy src` all pass.'
+  - Every module of src/gutensearch/ has a test file under tests/.
+  - tests/test_stdlib_only.py passes (src/ imports only standard-library modules).
+  - requirements.txt pins with == every dev package installed in .harness/envs/gutensearch (pytest, ruff,
+    mypy and their dependencies); nothing is installed anywhere else.
+  - '`search "<query>"` (console script of the env) and `python -m gutensearch search "<query>"` print
+    at most 10 ranked books with highlighted snippets; `python -m gutensearch serve` serves a working
+    single page on 127.0.0.1.'
+  stop:
+  - Project Gutenberg refuses or rate-limits the download (HTTP 403/429, block page) even with the 2 s
+    delay; stop and report, never work around it.
+  - Creating the venv or installing pytest/ruff/mypy with .harness/envs/gutensearch/bin/pip fails (no
+    network, /usr/bin/python3 missing or without venv/ensurepip); stop and report.
+  - The same task fails its gate after max_attempts.
+  - A third-party runtime dependency appears necessary in src/ (the goal forbids it).
+tasks:
+- id: gs-scaffold
+  objective: search
+  title: Project venv, package skeleton, pins and stdlib-only guard
+  goal: Create the project env .harness/envs/gutensearch, the src/gutensearch package with a subcommand
+    registry, pinned dev requirements, shared test fixtures and the stdlib-only import guard, so every
+    later task has a working gate without touching shared files.
+  description: 'Env: `/usr/bin/python3 -m venv .harness/envs/gutensearch` (Python 3.14), write a single
+    line `*` into .harness/envs/.gitignore, then install only with `.harness/envs/gutensearch/bin/pip
+    install pytest ruff mypy` and pin the result (`.harness/envs/gutensearch/bin/pip freeze`, project
+    itself excluded) with == in requirements.txt; never pip/conda anywhere else. Then `.harness/envs/gutensearch/bin/pip
+    install -e .` so the `search` console script (gutensearch.cli:main) exists in the env. pyproject.toml:
+    src layout, requires-python >=3.12, no runtime dependencies, ruff config, mypy config (strict-ish,
+    files=src), pytest `pythonpath = ["src"]`, `testpaths = ["tests"]`. __main__.py owns a fixed registry
+    {download, index, search, serve, bench} -> module gutensearch.<module> exposing `add_arguments(parser)`
+    and `run(args) -> int`, imported lazily; a missing module prints "not implemented yet" and exits 2.
+    Later tasks only create their module and never edit __main__.py (contract written in the package docstring).
+    tests/fixtures/: 5-6 tiny texts with Gutenberg-style START/END markers plus a mini catalog.csv, exposed
+    through tests/conftest.py fixtures. .gitignore: data/raw/, data/index/, __pycache__, caches, *.egg-info.
+    README: short "Setup" and "Usage" sections using the env paths.'
+  agent: implementer
+  priority: 1
+  success:
+  - .harness/envs/gutensearch/bin/python reports Python 3.14 and .harness/envs/.gitignore contains `*`
+    (git status shows nothing under .harness/envs/gutensearch).
+  - tests/test_stdlib_only.py walks every .py in src/ with ast and fails on any absolute import whose
+    top-level name is not in sys.stdlib_module_names and not gutensearch.
+  - requirements.txt has exact == pins equal to `pip freeze` of the env (minus the project).
+  - '`.harness/envs/gutensearch/bin/python -m gutensearch --help` lists the five subcommands; tests/test_main.py
+    checks that and the exit-2 message for a not-yet-written module.'
+  - All three validation commands pass.
+  failure:
+  - venv creation or pip install fails (network, missing ensurepip); stop, report the error.
+  - A task-external file (outside `files`) seems needed; stop and say so.
+  files:
+  - .harness/envs/.gitignore
+  - pyproject.toml
+  - requirements.txt
+  - .gitignore
+  - README.md
+  - src/gutensearch/__init__.py
+  - src/gutensearch/__main__.py
+  - tests/conftest.py
+  - tests/fixtures/
+  - tests/test_stdlib_only.py
+  - tests/test_main.py
+  context:
+  - AGENTS.md
+  - .harness/proposals/search.goal.md
+  tags:
+  - area/scaffold
+  validation:
+  - .harness/envs/gutensearch/bin/ruff check .
+  - .harness/envs/gutensearch/bin/mypy src
+  - .harness/envs/gutensearch/bin/python -m pytest -q
+  resources:
+    cpus: 1
+  review_required: true
+- id: gs-download
+  objective: search
+  title: Gutenberg catalog and polite downloader
+  goal: A committed catalog of ~300 English public-domain classics and a downloader that fetches their
+    plain text with a 2 s delay and strips the Gutenberg header/footer.
+  description: 'data/catalog.csv (id,title,author): ~300 well-known English works curated by the implementer
+    across genres and authors, so the benchmark queries have clear targets. src/gutensearch/download.py
+    (registry module `download`): urllib only, URL https://www.gutenberg.org/cache/epub/<id>/pg<id>.txt,
+    generic User-Agent (no personal data), 2 s delay between requests (configurable, refuses values below
+    2 s), retry with backoff on 5xx only; on 403/429 or an HTML block page it stops the whole run with
+    a non-zero exit and a clear message (no retry, no workaround). Resumable: skips files already present.
+    Strips everything outside the "*** START OF ... ***" / "*** END OF ... ***" markers, decodes UTF-8
+    with a latin-1 fallback, writes data/raw/<id>.txt and data/raw/manifest.json (successes, failures
+    with reason). Tests mock urlopen and time.sleep: no network in tests.'
+  agent: implementer
+  priority: 1
+  depends_on:
+  - gs-scaffold
+  success:
+  - data/catalog.csv has >= 300 rows with unique integer ids, a title and an author, all English public-domain
+    works.
+  - Tests show the 2 s delay between consecutive requests, skipping of existing files, header/footer stripping,
+    a 404 recorded in the manifest without aborting, and a 403/429 aborting the run with a non-zero exit.
+  - No test performs real network access.
+  - All three validation commands pass.
+  failure:
+  - The task needs to edit __main__.py or another file outside its list; stop and say so.
+  files:
+  - src/gutensearch/download.py
+  - data/catalog.csv
+  - tests/test_download.py
+  context:
+  - .harness/proposals/search.goal.md
+  tags:
+  - area/corpus
+  validation:
+  - .harness/envs/gutensearch/bin/ruff check .
+  - .harness/envs/gutensearch/bin/mypy src
+  - .harness/envs/gutensearch/bin/python -m pytest -q tests/test_download.py
+  resources:
+    cpus: 1
+  review_required: true
+- id: gs-tokenize
+  objective: search
+  title: Tokenizer
+  goal: A deterministic tokenizer returning normalized terms with their character offsets, used identically
+    for indexing, queries and snippet highlighting.
+  description: 'src/gutensearch/tokenizer.py (named tokenizer, not tokenize, to avoid confusion with the
+    stdlib module): NFKD + accent folding, casefold, regex word split (letters/digits, inner apostrophes
+    handled), a small built-in English stopword list (toggleable), minimum length filter. API: tokenize(text)
+    -> list[str]; tokenize_with_offsets(text) -> list[tuple[str, int, int]] with offsets into the original
+    text.'
+  agent: implementer
+  priority: 1
+  depends_on:
+  - gs-scaffold
+  success:
+  - Tests cover case, accents ("Café" -> "cafe"), punctuation, apostrophes, digits, stopwords on/off,
+    empty input, and that text[start:end] normalises to the returned term.
+  - tokenize(text) == [t for t, _, _ in tokenize_with_offsets(text)].
+  - All three validation commands pass.
+  failure:
+  - Offsets cannot be kept exact after normalisation for some input class; document the limitation in
+    the report instead of silently returning wrong offsets.
+  files:
+  - src/gutensearch/tokenizer.py
+  - tests/test_tokenizer.py
+  tags:
+  - area/index
+  validation:
+  - .harness/envs/gutensearch/bin/ruff check .
+  - .harness/envs/gutensearch/bin/mypy src
+  - .harness/envs/gutensearch/bin/python -m pytest -q tests/test_tokenizer.py
+  resources:
+    cpus: 1
+- id: gs-corpus
+  objective: search
+  title: Run the full download
+  goal: Download the catalog's books into data/raw/ (gitignored) with the 2 s delay.
+  description: 'Run `.harness/envs/gutensearch/bin/python -m gutensearch download` once, in the background
+    (about 300 x 2 s plus transfer, ~15 min, network). On 403/429 or a block page the downloader stops
+    by itself: stop the objective and report to the owner. Record counts, size, duration and failures
+    in an experiment note; data/raw/ is never committed.'
+  agent: orchestrator
+  priority: 1
+  depends_on:
+  - gs-download
+  success:
+  - data/raw/ holds >= 280 non-empty .txt books; failures listed in data/raw/manifest.json.
+  - An experiment note records book count, total size, duration and failure ids.
+  failure:
+  - HTTP 403/429 or a block page from gutenberg.org; stop the run and report (stop condition).
+  - Fewer than 280 books after one resume of the run.
+  files:
+  - data/raw/
+  tags:
+  - area/corpus
+  validation:
+  - .harness/envs/gutensearch/bin/python -c "import pathlib,sys; n=sum(1 for p in pathlib.Path('data/raw').glob('*.txt')
+    if p.stat().st_size>0); print(n); sys.exit(n<280)"
+  resources:
+    cpus: 1
+- id: gs-index
+  objective: search
+  title: Inverted index saved to disk
+  goal: Build an inverted index (term -> postings of doc id and term frequency, plus doc lengths and metadata)
+    from a directory of texts and a catalog, save it to disk and load it back.
+  description: 'src/gutensearch/index.py (registry module `index`): build_index(raw_dir, catalog_path)
+    -> Index; Index.save(path) / Index.load(path), stdlib only (gzip-compressed JSON or array/struct binary,
+    implementer''s choice, documented in the module docstring with a format version field). Stores N,
+    avgdl, per-doc length, title, author, source path. `python -m gutensearch index` builds data/index/
+    from data/raw/ and data/catalog.csv.'
+  agent: implementer
+  priority: 1
+  depends_on:
+  - gs-tokenize
+  success:
+  - On tests/fixtures, postings and doc lengths equal hand-computed values.
+  - save -> load round-trips to an equal index; a wrong format version raises a clear error.
+  - All three validation commands pass.
+  failure:
+  - Indexing needs anything outside the stdlib.
+  files:
+  - src/gutensearch/index.py
+  - tests/test_index.py
+  tags:
+  - area/index
+  validation:
+  - .harness/envs/gutensearch/bin/ruff check .
+  - .harness/envs/gutensearch/bin/mypy src
+  - .harness/envs/gutensearch/bin/python -m pytest -q tests/test_index.py
+  resources:
+    cpus: 1
+  review_required: true
+- id: gs-rank
+  objective: search
+  title: BM25 ranking and highlighted snippets
+  goal: Rank documents for a query with BM25 and build snippets around the best matching passage of each
+    hit, with match spans for highlighting.
+  description: 'src/gutensearch/ranking.py (library module, not in the registry): BM25 (k1=1.2, b=0.75
+    defaults, idf = ln(1 + (N - df + 0.5) / (df + 0.5))), search(index, query, k=10) -> list[Hit] (doc
+    id, title, author, score, snippet text, match spans as offsets into the snippet). Snippet: ~30-word
+    window with the densest query-term matches in the source text; rendering (ANSI or HTML) is left to
+    callers. This API is the contract for gs-cli, gs-web and gs-bench.'
+  agent: implementer
+  priority: 1
+  depends_on:
+  - gs-index
+  success:
+  - A BM25 score on a fixture query equals a hand-computed value within 1e-9.
+  - Ordering tests (more query-term occurrences ranks higher at equal length; length normalisation lowers
+    a long doc), k caps results, unknown terms and empty queries return [].
+  - Snippet spans point exactly at query-term occurrences.
+  - All three validation commands pass.
+  failure:
+  - Hand-computed and implemented scores disagree and the cause is not found.
+  files:
+  - src/gutensearch/ranking.py
+  - tests/test_ranking.py
+  tags:
+  - area/search
+  validation:
+  - .harness/envs/gutensearch/bin/ruff check .
+  - .harness/envs/gutensearch/bin/mypy src
+  - .harness/envs/gutensearch/bin/python -m pytest -q tests/test_ranking.py
+  resources:
+    cpus: 1
+  review_required: true
+- id: gs-cli
+  objective: search
+  title: search CLI
+  goal: '`search <query>` prints the top 10 books with highlighted snippets.'
+  description: 'src/gutensearch/cli.py: `main()` for the `search` console script and the registry module
+    `search` (add_arguments/run) for `python -m gutensearch search`. Loads the index (default data/index/,
+    `--index`), prints rank, score, title, author and the snippet; matches in ANSI bold when stdout is
+    a TTY and in [brackets] otherwise (`--color always|never|auto`). Clear message and exit 1 when no
+    index exists. Note: registry key `search` maps to module cli; if gs-scaffold named it differently,
+    follow the registry, never edit __main__.py.'
+  agent: implementer
+  depends_on:
+  - gs-rank
+  success:
+  - A test builds a fixture index in tmp_path, runs the CLI in-process and checks <= 10 results, ordering
+    and highlight markers; another checks the missing-index message and the non-zero exit code.
+  - All three validation commands pass.
+  failure:
+  - The task needs to change the ranking API or __main__.py; stop and say so.
+  files:
+  - src/gutensearch/cli.py
+  - tests/test_cli.py
+  tags:
+  - area/ui
+  validation:
+  - .harness/envs/gutensearch/bin/ruff check .
+  - .harness/envs/gutensearch/bin/mypy src
+  - .harness/envs/gutensearch/bin/python -m pytest -q tests/test_cli.py
+  resources:
+    cpus: 1
+- id: gs-web
+  objective: search
+  title: Single-page web UI on http.server
+  goal: '`python -m gutensearch serve` serves one HTML page and a JSON search endpoint with http.server,
+    snippets highlighted and safely escaped.'
+  description: 'src/gutensearch/web.py (registry module `serve`): ThreadingHTTPServer bound to 127.0.0.1
+    by default (`--host`, `--port`); GET / returns an inline HTML+JS page (no external assets); GET /api/search?q=...&k=10
+    returns JSON hits with snippet spans (k capped at 10); the page HTML-escapes text then wraps spans
+    in <mark>.'
+  agent: implementer
+  depends_on:
+  - gs-rank
+  success:
+  - Tests start the server on an ephemeral port in a thread with a fixture index and check GET / (200,
+    text/html), /api/search (200, JSON, <= 10 hits), missing q (400), unknown path (404), and that the
+    page escapes "<script>" coming from a query or snippet.
+  - Default bind address is 127.0.0.1.
+  - All three validation commands pass.
+  failure:
+  - The task needs to change the ranking API or __main__.py; stop and say so.
+  files:
+  - src/gutensearch/web.py
+  - tests/test_web.py
+  tags:
+  - area/ui
+  validation:
+  - .harness/envs/gutensearch/bin/ruff check .
+  - .harness/envs/gutensearch/bin/mypy src
+  - .harness/envs/gutensearch/bin/python -m pytest -q tests/test_web.py
+  resources:
+    cpus: 1
+  review_required: true
+- id: gs-queries
+  objective: search
+  title: 20 evaluation queries with expected books
+  goal: Write 20 queries with their relevant book ids from data/catalog.csv, blind to the engine's output.
+  description: 'bench/queries.json: list of {query, relevant: [ids], why}. Mix: character names, famous
+    lines, topics, places, multi-word queries, 2-3 hard ones (common words). Each query lists every catalog
+    book it clearly targets (1-5 ids). Written before any ranking result exists to avoid tuning bias;
+    once committed, labels are frozen for this objective. The schema test lives in gs-bench (tests/test_queries.py).'
+  agent: researcher
+  depends_on:
+  - gs-download
+  success:
+  - Exactly 20 queries, each with 1-5 relevant ids present in data/catalog.csv and a one-line justification.
+  failure:
+  - Fewer than 20 queries with unambiguous targets can be found in the catalog; report which.
+  files:
+  - bench/queries.json
+  tags:
+  - area/bench
+  validation:
+  - .harness/envs/gutensearch/bin/python -c "import csv,json,sys; ids={int(r['id']) for r in csv.DictReader(open('data/catalog.csv'))};
+    q=json.load(open('bench/queries.json')); ok=len(q)==20 and all(q_['query'] and q_['why'] and 1<=len(q_['relevant'])<=5
+    and set(q_['relevant'])<=ids for q_ in q); print(len(q), ok); sys.exit(not ok)"
+  review_required: true
+- id: gs-bench
+  objective: search
+  title: Benchmark against a naive grep baseline
+  goal: Implement the grep baseline and the benchmark harness, run them on the full corpus and write reports/benchmark.md.
+  description: 'src/gutensearch/baseline.py: naive scan of every data/raw file per query, case-insensitive
+    counts of the query terms, ranked by total count (no index). src/gutensearch/bench.py (registry module
+    `bench`): index build time for BM25 vs grep''s preparation time (file listing), per-query latency
+    over the 20 queries with warm-up and >= 5 repetitions (p50/p95 in ms via statistics.quantiles), P@10
+    per query and mean (headline, relevant in top 10 / 10) and recall@10 per query and mean; writes reports/benchmark.md
+    (table, machine info, Python version, corpus size, date, exact command) and reports/benchmark.json.
+    tests/test_queries.py validates the schema of bench/queries.json against data/catalog.csv. Single
+    process, one core. Hypothesis fixed before the run: BM25 beats grep on p50 latency and on mean P@10;
+    recorded even if refuted.'
+  agent: experimenter
+  depends_on:
+  - gs-corpus
+  - gs-rank
+  - gs-queries
+  success:
+  - Unit tests on fixtures check the baseline ranking, P@10, recall@10 and percentile maths.
+  - reports/benchmark.md has one row per system (BM25, grep) with index time, p50, p95, mean P@10 and
+    mean recall@10 on >= 280 books, and the numbers match reports/benchmark.json.
+  - An experiment note records the numbers and the hypothesis outcome.
+  - Full suite and both linters pass.
+  failure:
+  - Editing queries or relevance labels after seeing results is forbidden; report instead.
+  - The benchmark needs more than one core or more than 30 min.
+  files:
+  - src/gutensearch/baseline.py
+  - src/gutensearch/bench.py
+  - tests/test_baseline.py
+  - tests/test_bench.py
+  - tests/test_queries.py
+  - reports/benchmark.md
+  - reports/benchmark.json
+  tags:
+  - area/bench
+  validation:
+  - .harness/envs/gutensearch/bin/ruff check .
+  - .harness/envs/gutensearch/bin/mypy src
+  - .harness/envs/gutensearch/bin/python -m pytest -q
+  resources:
+    cpus: 1
+  review_required: true
